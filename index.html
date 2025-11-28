@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Portaria - Condomínio</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 140px);
+        }
+
+        .section {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+
+        .btn-warning:hover {
+            background-color: #d35400;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--light-color);
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .actions button {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .search-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-box input {
+            flex: 1;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background-color: rgba(46, 204, 113, 0.2);
+            border: 1px solid var(--success-color);
+            color: #27ae60;
+        }
+
+        .alert-danger {
+            background-color: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--danger-color);
+            color: #c0392b;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 0.75rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Sistema de Portaria</div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-section="moradores">Moradores</a></li>
+                        <li><a href="#" class="nav-link" data-section="veiculos">Veículos</a></li>
+                        <li><a href="#" class="nav-link" data-section="entradas">Entradas</a></li>
+                        <li><a href="#" class="nav-link" data-section="configuracoes">Configurações</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Total de Moradores</div>
+                    <div class="stat-value" id="total-moradores">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Veículos Cadastrados</div>
+                    <div class="stat-value" id="total-veiculos">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Entradas Hoje</div>
+                    <div class="stat-value" id="entradas-hoje">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Apartamentos Ocupados</div>
+                    <div class="stat-value" id="apartamentos-ocupados">0</div>
+                </div>
+            </div>
+
+            <h3>Entradas Recentes</h3>
+            <div class="table-container">
+                <table id="entradas-recentes">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Nome</th>
+                            <th>Bloco/Apartamento</th>
+                            <th>Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Moradores -->
+        <section id="moradores" class="section">
+            <h2>Gerenciar Moradores</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="search-morador" placeholder="Buscar morador...">
+                    <button class="btn" id="btn-search-morador">Buscar</button>
+                </div>
+            </div>
+            <button class="btn btn-success" id="btn-add-morador">Adicionar Morador</button>
+            <div class="table-container">
+                <table id="tabela-moradores">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Bloco</th>
+                            <th>Apartamento</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Veículos -->
+        <section id="veiculos" class="section">
+            <h2>Gerenciar Veículos</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="search-veiculo" placeholder="Buscar veículo...">
+                    <button class="btn" id="btn-search-veiculo">Buscar</button>
+                </div>
+            </div>
+            <button class="btn btn-success" id="btn-add-veiculo">Adicionar Veículo</button>
+            <div class="table-container">
+                <table id="tabela-veiculos">
+                    <thead>
+                        <tr>
+                            <th>Placa</th>
+                            <th>Modelo</th>
+                            <th>Cor</th>
+                            <th>Morador</th>
+                            <th>Bloco/Apartamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Entradas -->
+        <section id="entradas" class="section">
+            <h2>Registro de Entradas</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="search-entrada" placeholder="Buscar entrada...">
+                    <button class="btn" id="btn-search-entrada">Buscar</button>
+                </div>
+            </div>
+            <button class="btn btn-success" id="btn-add-entrada">Registrar Entrada</button>
+            <div class="table-container">
+                <table id="tabela-entradas">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Nome</th>
+                            <th>Bloco/Apartamento</th>
+                            <th>Tipo</th>
+                            <th>Veículo</th>
+                            <th>Observações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dados serão preenchidos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Configurações -->
+        <section id="configuracoes" class="section">
+            <h2>Configurações do Sistema</h2>
+            <div class="form-group">
+                <label for="nome-condominio">Nome do Condomínio</label>
+                <input type="text" id="nome-condominio" placeholder="Nome do condomínio">
+            </div>
+            <div class="form-group">
+                <label for="quantidade-blocos">Quantidade de Blocos</label>
+                <input type="number" id="quantidade-blocos" value="23" min="1" max="50">
+            </div>
+            <div class="form-group">
+                <label for="apartamentos-por-bloco">Apartamentos por Bloco</label>
+                <input type="number" id="apartamentos-por-bloco" value="36" min="1" max="100">
+            </div>
+            <button class="btn" id="btn-salvar-configuracoes">Salvar Configurações</button>
+            <button class="btn btn-danger" id="btn-limpar-dados">Limpar Todos os Dados</button>
+        </section>
+    </main>
+
+    <!-- Modal para Adicionar/Editar Morador -->
+    <div class="modal" id="modal-morador">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-morador-titulo">Adicionar Morador</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-morador">
+                <input type="hidden" id="morador-id">
+                <div class="form-group">
+                    <label for="morador-nome">Nome Completo</label>
+                    <input type="text" id="morador-nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="morador-bloco">Bloco</label>
+                    <select id="morador-bloco" required>
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="morador-apartamento">Apartamento</label>
+                    <select id="morador-apartamento" required>
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="morador-telefone">Telefone</label>
+                    <input type="text" id="morador-telefone" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="morador-email">E-mail</label>
+                    <input type="email" id="morador-email">
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                    <button type="button" class="btn btn-danger close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar/Editar Veículo -->
+    <div class="modal" id="modal-veiculo">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-veiculo-titulo">Adicionar Veículo</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-veiculo">
+                <input type="hidden" id="veiculo-id">
+                <div class="form-group">
+                    <label for="veiculo-placa">Placa</label>
+                    <input type="text" id="veiculo-placa" placeholder="ABC-1234" required>
+                </div>
+                <div class="form-group">
+                    <label for="veiculo-modelo">Modelo</label>
+                    <input type="text" id="veiculo-modelo" required>
+                </div>
+                <div class="form-group">
+                    <label for="veiculo-cor">Cor</label>
+                    <input type="text" id="veiculo-cor" required>
+                </div>
+                <div class="form-group">
+                    <label for="veiculo-morador">Morador</label>
+                    <select id="veiculo-morador" required>
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                    <button type="button" class="btn btn-danger close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Registrar Entrada -->
+    <div class="modal" id="modal-entrada">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Entrada</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-entrada">
+                <div class="form-group">
+                    <label for="entrada-tipo">Tipo de Entrada</label>
+                    <select id="entrada-tipo" required>
+                        <option value="">Selecione...</option>
+                        <option value="morador">Morador</option>
+                        <option value="visitante">Visitante</option>
+                        <option value="prestador">Prestador de Serviço</option>
+                        <option value="entrega">Entrega</option>
+                    </select>
+                </div>
+                <div class="form-group" id="entrada-morador-group">
+                    <label for="entrada-morador">Morador</label>
+                    <select id="entrada-morador">
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group" id="entrada-nome-group" style="display: none;">
+                    <label for="entrada-nome">Nome</label>
+                    <input type="text" id="entrada-nome">
+                </div>
+                <div class="form-group" id="entrada-documento-group" style="display: none;">
+                    <label for="entrada-documento">Documento</label>
+                    <input type="text" id="entrada-documento">
+                </div>
+                <div class="form-group">
+                    <label for="entrada-veiculo">Veículo (opcional)</label>
+                    <select id="entrada-veiculo">
+                        <option value="">Sem veículo</option>
+                        <!-- Opções serão preenchidas via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="entrada-observacoes">Observações</label>
+                    <textarea id="entrada-observacoes" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Registrar</button>
+                    <button type="button" class="btn btn-danger close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Sistema de Portaria - Condomínio &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicialização do sistema
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos da interface
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            const modals = document.querySelectorAll('.modal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            
+            // Inicializar dados
+            inicializarDados();
+            
+            // Navegação entre seções
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Atualizar navegação ativa
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar seção correspondente
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetSection) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // Fechar menu móvel se estiver aberto
+                    if (window.innerWidth <= 768) {
+                        nav.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Menu móvel
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Fechar modais
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    modals.forEach(modal => modal.style.display = 'none');
+                });
+            });
+            
+            // Fechar modal ao clicar fora
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Inicializar funcionalidades específicas
+            inicializarMoradores();
+            inicializarVeiculos();
+            inicializarEntradas();
+            inicializarConfiguracoes();
+            atualizarDashboard();
+        });
+
+        // Função para inicializar dados no localStorage
+        function inicializarDados() {
+            if (!localStorage.getItem('condominio-config')) {
+                const config = {
+                    nome: 'Condomínio Residencial',
+                    blocos: 23,
+                    apartamentosPorBloco: 36
+                };
+                localStorage.setItem('condominio-config', JSON.stringify(config));
+            }
+            
+            if (!localStorage.getItem('moradores')) {
+                localStorage.setItem('moradores', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('veiculos')) {
+                localStorage.setItem('veiculos', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('entradas')) {
+                localStorage.setItem('entradas', JSON.stringify([]));
+            }
+        }
+
+        // Função para obter configurações
+        function obterConfiguracoes() {
+            return JSON.parse(localStorage.getItem('condominio-config'));
+        }
+
+        // Função para salvar configurações
+        function salvarConfiguracoes(config) {
+            localStorage.setItem('condominio-config', JSON.stringify(config));
+        }
+
+        // Função para obter moradores
+        function obterMoradores() {
+            return JSON.parse(localStorage.getItem('moradores'));
+        }
+
+        // Função para salvar moradores
+        function salvarMoradores(moradores) {
+            localStorage.setItem('moradores', JSON.stringify(moradores));
+        }
+
+        // Função para obter veículos
+        function obterVeiculos() {
+            return JSON.parse(localStorage.getItem('veiculos'));
+        }
+
+        // Função para salvar veículos
+        function salvarVeiculos(veiculos) {
+            localStorage.setItem('veiculos', JSON.stringify(veiculos));
+        }
+
+        // Função para obter entradas
+        function obterEntradas() {
+            return JSON.parse(localStorage.getItem('entradas'));
+        }
+
+        // Função para salvar entradas
+        function salvarEntradas(entradas) {
+            localStorage.setItem('entradas', JSON.stringify(entradas));
+        }
+
+        // Função para popular select de blocos
+        function popularSelectBlocos(selectElement) {
+            const config = obterConfiguracoes();
+            selectElement.innerHTML = '';
+            
+            for (let i = 1; i <= config.blocos; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `Bloco ${i}`;
+                selectElement.appendChild(option);
+            }
+        }
+
+        // Função para popular select de apartamentos
+        function popularSelectApartamentos(selectElement, bloco) {
+            const config = obterConfiguracoes();
+            selectElement.innerHTML = '';
+            
+            for (let i = 1; i <= config.apartamentosPorBloco; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `Apartamento ${i}`;
+                selectElement.appendChild(option);
+            }
+        }
+
+        // Função para popular select de moradores
+        function popularSelectMoradores(selectElement) {
+            const moradores = obterMoradores();
+            selectElement.innerHTML = '<option value="">Selecione um morador</option>';
+            
+            moradores.forEach(morador => {
+                const option = document.createElement('option');
+                option.value = morador.id;
+                option.textContent = `${morador.nome} - Bloco ${morador.bloco} / Apt ${morador.apartamento}`;
+                selectElement.appendChild(option);
+            });
+        }
+
+        // Função para popular select de veículos
+        function popularSelectVeiculos(selectElement) {
+            const veiculos = obterVeiculos();
+            selectElement.innerHTML = '<option value="">Sem veículo</option>';
+            
+            veiculos.forEach(veiculo => {
+                const option = document.createElement('option');
+                option.value = veiculo.id;
+                option.textContent = `${veiculo.placa} - ${veiculo.modelo} (${veiculo.cor})`;
+                selectElement.appendChild(option);
+            });
+        }
+
+        // Função para aplicar máscara de telefone
+        function aplicarMascaraTelefone(input) {
+            input.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                if (value.length <= 10) {
+                    value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+                } else {
+                    value = value.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+                }
+                
+                e.target.value = value;
+            });
+        }
+
+        // Função para aplicar máscara de placa
+        function aplicarMascaraPlaca(input) {
+            input.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+                
+                if (value.length > 3) {
+                    value = value.substring(0, 3) + '-' + value.substring(3, 7);
+                }
+                
+                e.target.value = value;
+            });
+        }
+
+        // Inicializar funcionalidades de moradores
+        function inicializarMoradores() {
+            const btnAddMorador = document.getElementById('btn-add-morador');
+            const modalMorador = document.getElementById('modal-morador');
+            const formMorador = document.getElementById('form-morador');
+            const moradorBlocoSelect = document.getElementById('morador-bloco');
+            const moradorApartamentoSelect = document.getElementById('morador-apartamento');
+            const telefoneInput = document.getElementById('morador-telefone');
+            const btnSearchMorador = document.getElementById('btn-search-morador');
+            const searchMoradorInput = document.getElementById('search-morador');
+            
+            // Aplicar máscaras
+            aplicarMascaraTelefone(telefoneInput);
+            
+            // Popular selects
+            popularSelectBlocos(moradorBlocoSelect);
+            popularSelectApartamentos(moradorApartamentoSelect, moradorBlocoSelect.value);
+            
+            // Atualizar apartamentos quando o bloco mudar
+            moradorBlocoSelect.addEventListener('change', function() {
+                popularSelectApartamentos(moradorApartamentoSelect, this.value);
+            });
+            
+            // Abrir modal para adicionar morador
+            btnAddMorador.addEventListener('click', function() {
+                document.getElementById('modal-morador-titulo').textContent = 'Adicionar Morador';
+                document.getElementById('morador-id').value = '';
+                document.getElementById('morador-nome').value = '';
+                document.getElementById('morador-bloco').value = '';
+                document.getElementById('morador-apartamento').value = '';
+                document.getElementById('morador-telefone').value = '';
+                document.getElementById('morador-email').value = '';
+                modalMorador.style.display = 'flex';
+            });
+            
+            // Salvar morador
+            formMorador.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const id = document.getElementById('morador-id').value;
+                const nome = document.getElementById('morador-nome').value;
+                const bloco = document.getElementById('morador-bloco').value;
+                const apartamento = document.getElementById('morador-apartamento').value;
+                const telefone = document.getElementById('morador-telefone').value;
+                const email = document.getElementById('morador-email').value;
+                
+                const moradores = obterMoradores();
+                
+                if (id) {
+                    // Editar morador existente
+                    const index = moradores.findIndex(m => m.id === id);
+                    if (index !== -1) {
+                        moradores[index] = { id, nome, bloco, apartamento, telefone, email };
+                    }
+                } else {
+                    // Adicionar novo morador
+                    const novoId = Date.now().toString();
+                    moradores.push({ id: novoId, nome, bloco, apartamento, telefone, email });
+                }
+                
+                salvarMoradores(moradores);
+                modalMorador.style.display = 'none';
+                atualizarTabelaMoradores();
+                atualizarDashboard();
+                
+                // Mostrar mensagem de sucesso
+                mostrarMensagem('Morador salvo com sucesso!', 'success');
+            });
+            
+            // Buscar moradores
+            btnSearchMorador.addEventListener('click', function() {
+                atualizarTabelaMoradores(searchMoradorInput.value);
+            });
+            
+            searchMoradorInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    atualizarTabelaMoradores(this.value);
+                }
+            });
+            
+            // Inicializar tabela de moradores
+            atualizarTabelaMoradores();
+        }
+
+        // Função para atualizar tabela de moradores
+        function atualizarTabelaMoradores(filtro = '') {
+            const tbody = document.querySelector('#tabela-moradores tbody');
+            const moradores = obterMoradores();
+            
+            tbody.innerHTML = '';
+            
+            const moradoresFiltrados = moradores.filter(morador => 
+                morador.nome.toLowerCase().includes(filtro.toLowerCase()) ||
+                morador.bloco.toString().includes(filtro) ||
+                morador.apartamento.toString().includes(filtro) ||
+                morador.telefone.includes(filtro) ||
+                morador.email.toLowerCase().includes(filtro.toLowerCase())
+            );
+            
+            if (moradoresFiltrados.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="6" style="text-align: center;">Nenhum morador encontrado</td>`;
+                tbody.appendChild(tr);
+                return;
+            }
+            
+            moradoresFiltrados.forEach(morador => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${morador.nome}</td>
+                    <td>${morador.bloco}</td>
+                    <td>${morador.apartamento}</td>
+                    <td>${morador.telefone}</td>
+                    <td>${morador.email}</td>
+                    <td class="actions">
+                        <button class="btn btn-warning editar-morador" data-id="${morador.id}">Editar</button>
+                        <button class="btn btn-danger excluir-morador" data-id="${morador.id}">Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Adicionar eventos aos botões de editar
+            document.querySelectorAll('.editar-morador').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const moradores = obterMoradores();
+                    const morador = moradores.find(m => m.id === id);
+                    
+                    if (morador) {
+                        document.getElementById('modal-morador-titulo').textContent = 'Editar Morador';
+                        document.getElementById('morador-id').value = morador.id;
+                        document.getElementById('morador-nome').value = morador.nome;
+                        document.getElementById('morador-bloco').value = morador.bloco;
+                        popularSelectApartamentos(document.getElementById('morador-apartamento'), morador.bloco);
+                        document.getElementById('morador-apartamento').value = morador.apartamento;
+                        document.getElementById('morador-telefone').value = morador.telefone;
+                        document.getElementById('morador-email').value = morador.email;
+                        
+                        document.getElementById('modal-morador').style.display = 'flex';
+                    }
+                });
+            });
+            
+            // Adicionar eventos aos botões de excluir
+            document.querySelectorAll('.excluir-morador').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    
+                    if (confirm('Tem certeza que deseja excluir este morador?')) {
+                        const moradores = obterMoradores();
+                        const index = moradores.findIndex(m => m.id === id);
+                        
+                        if (index !== -1) {
+                            moradores.splice(index, 1);
+                            salvarMoradores(moradores);
+                            atualizarTabelaMoradores();
+                            atualizarDashboard();
+                            
+                            // Mostrar mensagem de sucesso
+                            mostrarMensagem('Morador excluído com sucesso!', 'success');
+                        }
+                    }
+                });
+            });
+        }
+
+        // Inicializar funcionalidades de veículos
+        function inicializarVeiculos() {
+            const btnAddVeiculo = document.getElementById('btn-add-veiculo');
+            const modalVeiculo = document.getElementById('modal-veiculo');
+            const formVeiculo = document.getElementById('form-veiculo');
+            const placaInput = document.getElementById('veiculo-placa');
+            const moradorSelect = document.getElementById('veiculo-morador');
+            const btnSearchVeiculo = document.getElementById('btn-search-veiculo');
+            const searchVeiculoInput = document.getElementById('search-veiculo');
+            
+            // Aplicar máscaras
+            aplicarMascaraPlaca(placaInput);
+            
+            // Popular select de moradores
+            popularSelectMoradores(moradorSelect);
+            
+            // Abrir modal para adicionar veículo
+            btnAddVeiculo.addEventListener('click', function() {
+                document.getElementById('modal-veiculo-titulo').textContent = 'Adicionar Veículo';
+                document.getElementById('veiculo-id').value = '';
+                document.getElementById('veiculo-placa').value = '';
+                document.getElementById('veiculo-modelo').value = '';
+                document.getElementById('veiculo-cor').value = '';
+                document.getElementById('veiculo-morador').value = '';
+                modalVeiculo.style.display = 'flex';
+            });
+            
+            // Salvar veículo
+            formVeiculo.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const id = document.getElementById('veiculo-id').value;
+                const placa = document.getElementById('veiculo-placa').value;
+                const modelo = document.getElementById('veiculo-modelo').value;
+                const cor = document.getElementById('veiculo-cor').value;
+                const moradorId = document.getElementById('veiculo-morador').value;
+                
+                const veiculos = obterVeiculos();
+                const moradores = obterMoradores();
+                const morador = moradores.find(m => m.id === moradorId);
+                
+                if (!morador) {
+                    alert('Morador não encontrado!');
+                    return;
+                }
+                
+                if (id) {
+                    // Editar veículo existente
+                    const index = veiculos.findIndex(v => v.id === id);
+                    if (index !== -1) {
+                        veiculos[index] = { 
+                            id, 
+                            placa, 
+                            modelo, 
+                            cor, 
+                            moradorId,
+                            moradorNome: morador.nome,
+                            bloco: morador.bloco,
+                            apartamento: morador.apartamento
+                        };
+                    }
+                } else {
+                    // Adicionar novo veículo
+                    const novoId = Date.now().toString();
+                    veiculos.push({ 
+                        id: novoId, 
+                        placa, 
+                        modelo, 
+                        cor, 
+                        moradorId,
+                        moradorNome: morador.nome,
+                        bloco: morador.bloco,
+                        apartamento: morador.apartamento
+                    });
+                }
+                
+                salvarVeiculos(veiculos);
+                modalVeiculo.style.display = 'none';
+                atualizarTabelaVeiculos();
+                atualizarDashboard();
+                
+                // Mostrar mensagem de sucesso
+                mostrarMensagem('Veículo salvo com sucesso!', 'success');
+            });
+            
+            // Buscar veículos
+            btnSearchVeiculo.addEventListener('click', function() {
+                atualizarTabelaVeiculos(searchVeiculoInput.value);
+            });
+            
+            searchVeiculoInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    atualizarTabelaVeiculos(this.value);
+                }
+            });
+            
+            // Inicializar tabela de veículos
+            atualizarTabelaVeiculos();
+        }
+
+        // Função para atualizar tabela de veículos
+        function atualizarTabelaVeiculos(filtro = '') {
+            const tbody = document.querySelector('#tabela-veiculos tbody');
+            const veiculos = obterVeiculos();
+            
+            tbody.innerHTML = '';
+            
+            const veiculosFiltrados = veiculos.filter(veiculo => 
+                veiculo.placa.toLowerCase().includes(filtro.toLowerCase()) ||
+                veiculo.modelo.toLowerCase().includes(filtro.toLowerCase()) ||
+                veiculo.cor.toLowerCase().includes(filtro.toLowerCase()) ||
+                veiculo.moradorNome.toLowerCase().includes(filtro.toLowerCase()) ||
+                veiculo.bloco.toString().includes(filtro) ||
+                veiculo.apartamento.toString().includes(filtro)
+            );
+            
+            if (veiculosFiltrados.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="6" style="text-align: center;">Nenhum veículo encontrado</td>`;
+                tbody.appendChild(tr);
+                return;
+            }
+            
+            veiculosFiltrados.forEach(veiculo => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${veiculo.placa}</td>
+                    <td>${veiculo.modelo}</td>
+                    <td>${veiculo.cor}</td>
+                    <td>${veiculo.moradorNome}</td>
+                    <td>Bloco ${veiculo.bloco} / Apt ${veiculo.apartamento}</td>
+                    <td class="actions">
+                        <button class="btn btn-warning editar-veiculo" data-id="${veiculo.id}">Editar</button>
+                        <button class="btn btn-danger excluir-veiculo" data-id="${veiculo.id}">Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Adicionar eventos aos botões de editar
+            document.querySelectorAll('.editar-veiculo').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const veiculos = obterVeiculos();
+                    const veiculo = veiculos.find(v => v.id === id);
+                    
+                    if (veiculo) {
+                        document.getElementById('modal-veiculo-titulo').textContent = 'Editar Veículo';
+                        document.getElementById('veiculo-id').value = veiculo.id;
+                        document.getElementById('veiculo-placa').value = veiculo.placa;
+                        document.getElementById('veiculo-modelo').value = veiculo.modelo;
+                        document.getElementById('veiculo-cor').value = veiculo.cor;
+                        document.getElementById('veiculo-morador').value = veiculo.moradorId;
+                        
+                        document.getElementById('modal-veiculo').style.display = 'flex';
+                    }
+                });
+            });
+            
+            // Adicionar eventos aos botões de excluir
+            document.querySelectorAll('.excluir-veiculo').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    
+                    if (confirm('Tem certeza que deseja excluir este veículo?')) {
+                        const veiculos = obterVeiculos();
+                        const index = veiculos.findIndex(v => v.id === id);
+                        
+                        if (index !== -1) {
+                            veiculos.splice(index, 1);
+                            salvarVeiculos(veiculos);
+                            atualizarTabelaVeiculos();
+                            atualizarDashboard();
+                            
+                            // Mostrar mensagem de sucesso
+                            mostrarMensagem('Veículo excluído com sucesso!', 'success');
+                        }
+                    }
+                });
+            });
+        }
+
+        // Inicializar funcionalidades de entradas
+        function inicializarEntradas() {
+            const btnAddEntrada = document.getElementById('btn-add-entrada');
+            const modalEntrada = document.getElementById('modal-entrada');
+            const formEntrada = document.getElementById('form-entrada');
+            const entradaTipoSelect = document.getElementById('entrada-tipo');
+            const entradaMoradorGroup = document.getElementById('entrada-morador-group');
+            const entradaNomeGroup = document.getElementById('entrada-nome-group');
+            const entradaDocumentoGroup = document.getElementById('entrada-documento-group');
+            const entradaMoradorSelect = document.getElementById('entrada-morador');
+            const entradaVeiculoSelect = document.getElementById('entrada-veiculo');
+            const btnSearchEntrada = document.getElementById('btn-search-entrada');
+            const searchEntradaInput = document.getElementById('search-entrada');
+            
+            // Popular selects
+            popularSelectMoradores(entradaMoradorSelect);
+            popularSelectVeiculos(entradaVeiculoSelect);
+            
+            // Mostrar/ocultar campos baseados no tipo de entrada
+            entradaTipoSelect.addEventListener('change', function() {
+                const tipo = this.value;
+                
+                if (tipo === 'morador') {
+                    entradaMoradorGroup.style.display = 'block';
+                    entradaNomeGroup.style.display = 'none';
+                    entradaDocumentoGroup.style.display = 'none';
+                } else {
+                    entradaMoradorGroup.style.display = 'none';
+                    entradaNomeGroup.style.display = 'block';
+                    entradaDocumentoGroup.style.display = 'block';
+                }
+            });
+            
+            // Abrir modal para registrar entrada
+            btnAddEntrada.addEventListener('click', function() {
+                modalEntrada.style.display = 'flex';
+            });
+            
+            // Registrar entrada
+            formEntrada.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const tipo = document.getElementById('entrada-tipo').value;
+                const moradorId = document.getElementById('entrada-morador').value;
+                const nome = document.getElementById('entrada-nome').value;
+                const documento = document.getElementById('entrada-documento').value;
+                const veiculoId = document.getElementById('entrada-veiculo').value;
+                const observacoes = document.getElementById('entrada-observacoes').value;
+                
+                const entradas = obterEntradas();
+                const moradores = obterMoradores();
+                const veiculos = obterVeiculos();
+                
+                let entrada = {
+                    id: Date.now().toString(),
+                    dataHora: new Date().toLocaleString('pt-BR'),
+                    tipo,
+                    observacoes
+                };
+                
+                if (tipo === 'morador') {
+                    const morador = moradores.find(m => m.id === moradorId);
+                    if (morador) {
+                        entrada.nome = morador.nome;
+                        entrada.bloco = morador.bloco;
+                        entrada.apartamento = morador.apartamento;
+                    }
+                } else {
+                    entrada.nome = nome;
+                    entrada.documento = documento;
+                    entrada.bloco = '';
+                    entrada.apartamento = '';
+                }
+                
+                if (veiculoId) {
+                    const veiculo = veiculos.find(v => v.id === veiculoId);
+                    if (veiculo) {
+                        entrada.veiculo = `${veiculo.placa} - ${veiculo.modelo} (${veiculo.cor})`;
+                    }
+                } else {
+                    entrada.veiculo = '';
+                }
+                
+                entradas.unshift(entrada);
+                salvarEntradas(entradas);
+                modalEntrada.style.display = 'none';
+                atualizarTabelaEntradas();
+                atualizarDashboard();
+                
+                // Mostrar mensagem de sucesso
+                mostrarMensagem('Entrada registrada com sucesso!', 'success');
+                
+                // Limpar formulário
+                formEntrada.reset();
+                entradaMoradorGroup.style.display = 'block';
+                entradaNomeGroup.style.display = 'none';
+                entradaDocumentoGroup.style.display = 'none';
+            });
+            
+            // Buscar entradas
+            btnSearchEntrada.addEventListener('click', function() {
+                atualizarTabelaEntradas(searchEntradaInput.value);
+            });
+            
+            searchEntradaInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    atualizarTabelaEntradas(this.value);
+                }
+            });
+            
+            // Inicializar tabela de entradas
+            atualizarTabelaEntradas();
+        }
+
+        // Função para atualizar tabela de entradas
+        function atualizarTabelaEntradas(filtro = '') {
+            const tbody = document.querySelector('#tabela-entradas tbody');
+            const entradas = obterEntradas();
+            
+            tbody.innerHTML = '';
+            
+            const entradasFiltradas = entradas.filter(entrada => 
+                entrada.dataHora.toLowerCase().includes(filtro.toLowerCase()) ||
+                entrada.nome.toLowerCase().includes(filtro.toLowerCase()) ||
+                entrada.bloco.toString().includes(filtro) ||
+                entrada.apartamento.toString().includes(filtro) ||
+                entrada.tipo.toLowerCase().includes(filtro.toLowerCase()) ||
+                (entrada.veiculo && entrada.veiculo.toLowerCase().includes(filtro.toLowerCase())) ||
+                (entrada.observacoes && entrada.observacoes.toLowerCase().includes(filtro.toLowerCase()))
+            );
+            
+            if (entradasFiltradas.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="6" style="text-align: center;">Nenhuma entrada encontrada</td>`;
+                tbody.appendChild(tr);
+                return;
+            }
+            
+            entradasFiltradas.forEach(entrada => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${entrada.dataHora}</td>
+                    <td>${entrada.nome}</td>
+                    <td>${entrada.bloco ? `Bloco ${entrada.bloco} / Apt ${entrada.apartamento}` : '-'}</td>
+                    <td>${entrada.tipo}</td>
+                    <td>${entrada.veiculo || '-'}</td>
+                    <td>${entrada.observacoes || '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Inicializar funcionalidades de configurações
+        function inicializarConfiguracoes() {
+            const btnSalvarConfiguracoes = document.getElementById('btn-salvar-configuracoes');
+            const btnLimparDados = document.getElementById('btn-limpar-dados');
+            
+            // Carregar configurações atuais
+            const config = obterConfiguracoes();
+            document.getElementById('nome-condominio').value = config.nome;
+            document.getElementById('quantidade-blocos').value = config.blocos;
+            document.getElementById('apartamentos-por-bloco').value = config.apartamentosPorBloco;
+            
+            // Salvar configurações
+            btnSalvarConfiguracoes.addEventListener('click', function() {
+                const nome = document.getElementById('nome-condominio').value;
+                const blocos = parseInt(document.getElementById('quantidade-blocos').value);
+                const apartamentosPorBloco = parseInt(document.getElementById('apartamentos-por-bloco').value);
+                
+                const novaConfig = { nome, blocos, apartamentosPorBloco };
+                salvarConfiguracoes(novaConfig);
+                
+                // Mostrar mensagem de sucesso
+                mostrarMensagem('Configurações salvas com sucesso!', 'success');
+            });
+            
+            // Limpar todos os dados
+            btnLimparDados.addEventListener('click', function() {
+                if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                    localStorage.removeItem('moradores');
+                    localStorage.removeItem('veiculos');
+                    localStorage.removeItem('entradas');
+                    
+                    // Reinicializar dados
+                    inicializarDados();
+                    atualizarTabelaMoradores();
+                    atualizarTabelaVeiculos();
+                    atualizarTabelaEntradas();
+                    atualizarDashboard();
+                    
+                    // Mostrar mensagem de sucesso
+                    mostrarMensagem('Todos os dados foram limpos!', 'success');
+                }
+            });
+        }
+
+        // Função para atualizar dashboard
+        function atualizarDashboard() {
+            const moradores = obterMoradores();
+            const veiculos = obterVeiculos();
+            const entradas = obterEntradas();
+            const config = obterConfiguracoes();
+            
+            // Calcular estatísticas
+            const totalMoradores = moradores.length;
+            const totalVeiculos = veiculos.length;
+            
+            // Contar entradas de hoje
+            const hoje = new Date().toLocaleDateString('pt-BR');
+            const entradasHoje = entradas.filter(entrada => 
+                entrada.dataHora.split(' ')[0] === hoje
+            ).length;
+            
+            // Calcular apartamentos ocupados
+            const apartamentosOcupados = new Set(
+                moradores.map(m => `${m.bloco}-${m.apartamento}`)
+            ).size;
+            
+            // Atualizar estatísticas
+            document.getElementById('total-moradores').textContent = totalMoradores;
+            document.getElementById('total-veiculos').textContent = totalVeiculos;
+            document.getElementById('entradas-hoje').textContent = entradasHoje;
+            document.getElementById('apartamentos-ocupados').textContent = apartamentosOcupados;
+            
+            // Atualizar entradas recentes
+            const tbody = document.querySelector('#entradas-recentes tbody');
+            tbody.innerHTML = '';
+            
+            const entradasRecentes = entradas.slice(0, 5);
+            
+            if (entradasRecentes.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="4" style="text-align: center;">Nenhuma entrada registrada</td>`;
+                tbody.appendChild(tr);
+                return;
+            }
+            
+            entradasRecentes.forEach(entrada => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${entrada.dataHora}</td>
+                    <td>${entrada.nome}</td>
+                    <td>${entrada.bloco ? `Bloco ${entrada.bloco} / Apt ${entrada.apartamento}` : '-'}</td>
+                    <td>${entrada.tipo}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Função para mostrar mensagens
+        function mostrarMensagem(mensagem, tipo) {
+            // Remover mensagens existentes
+            const mensagensExistentes = document.querySelectorAll('.alert');
+            mensagensExistentes.forEach(msg => msg.remove());
+            
+            // Criar nova mensagem
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${tipo}`;
+            alert.textContent = mensagem;
+            
+            // Adicionar mensagem ao início do main
+            const main = document.querySelector('main');
+            main.insertBefore(alert, main.firstChild);
+            
+            // Remover mensagem após 5 segundos
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
